@@ -18,17 +18,18 @@ button{font:600 1rem Inter,sans-serif;background:var(--tomate);color:#fff;border
 button[disabled]{opacity:.6}.armadilha{position:absolute;left:-5000px}
 .pronto{background:#fff;border-radius:18px;padding:24px;text-align:center}.pronto h2{font-family:Rubik,sans-serif;margin:0 0 8px}
 .promo{background:var(--pessego);border-left:4px solid var(--laranja);border-radius:12px;padding:12px 14px;margin:0 0 20px;font-size:1rem}.promo b{color:var(--tomate)}
-.zap{display:block;text-align:center;font-weight:600;border:2px solid var(--tomate);color:var(--tomate);border-radius:999px;padding:12px 22px;text-decoration:none;background:#fff}.ou{text-align:center;color:var(--suave);font-size:.9rem;margin:10px 0}
+.zap{display:block;text-align:center;font-weight:600;font-size:1.05rem;border:0;color:#fff;border-radius:999px;padding:15px 22px;text-decoration:none;background:var(--tomate);margin:0 0 20px}.zap:hover{background:var(--laranja)}
+.dados{margin:0 0 8px}.dados>summary{cursor:pointer;text-align:center;color:var(--tomate);font-weight:600;padding:8px 0;list-style:none}.dados>summary::-webkit-details-marker{display:none}.dados[open]>summary{margin-bottom:10px}
 .exemplo{margin:0 0 20px}.exemplo img{width:100%;height:auto;display:block;border-radius:16px}.exemplo figcaption{text-align:center;color:var(--suave);font-size:.85rem;margin-top:6px}
 footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
 </style></head><body><main>
 <a href="index.html"><img src="logo.svg" alt="Não Quero Pensar" style="height:48px"></a>
 <h1>Entre na lista de espera</h1>
 <p class="promo" id="promo"><b>Uma coisa a menos pra pensar.</b> Você entra na lista e o convite chega no seu WhatsApp.</p>
+<a class="zap" href="https://wa.me/5511992690310?text=Oi!%20Quero%20entrar%20na%20lista%20de%20espera%20do%20N%C3%A3o%20Quero%20Pensar." data-origem-zap>Entrar na lista pelo WhatsApp</a>
 <figure class="exemplo"><img src="midia/exemplo-jantar.webp" width="720" height="451" alt="Exemplo de conversa: a pessoa manda “hoje não quero pensar no jantar” e recebe uma escolha só, com um restaurante fictício."><figcaption>Exemplo. É assim.</figcaption></figure>
 <p class="lead">Funciona assim: você manda no WhatsApp “hoje não quero pensar no jantar” e recebe uma sugestão pronta, do seu jeito. Vale também pro filme, a série e outras decisões pequenas do dia. Primeiro mês grátis, sem fidelidade.</p>
-<a class="zap" href="https://wa.me/5511992690310?text=Oi!%20Quero%20entrar%20na%20lista%20de%20espera%20do%20N%C3%A3o%20Quero%20Pensar." data-origem-zap>Prefiro entrar pelo WhatsApp</a>
-<p class="ou">ou deixe seus dados aqui:</p>
+<details class="dados"><summary>Prefiro deixar meus dados aqui</summary>
 <form id="form" novalidate>
   <label>Nome<input type="text" name="nome" autocomplete="given-name" maxlength="80" required><span class="erro" data-erro="nome"></span></label>
   <label>WhatsApp <span class="opc">com DDD</span><input type="tel" name="whatsapp" autocomplete="tel-national" inputmode="tel" placeholder="(11) 91234-5678" required><span class="erro" data-erro="whatsapp"></span></label>
@@ -39,9 +40,10 @@ footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
   <span class="erro" data-erro="geral"></span>
   <button type="submit">Quero entrar na lista</button>
 </form>
+</details>
 <p class="lead" style="font-size:.95rem;margin-top:20px">Já estamos no ar, em fase beta, com convidados em São Paulo.</p>
 <ol class="passos">
-  <li>1. Você entra na lista (pelo WhatsApp ou aqui em cima).</li>
+  <li>1. Você entra na lista (pelo WhatsApp ou deixando seus dados aqui em cima).</li>
   <li>2. Você recebe o convite no WhatsApp para começar a usar.</li>
   <li>3. Quem segue <a href="https://www.instagram.com/usenaoqueropensar/">@usenaoqueropensar</a> fica sabendo primeiro.</li>
 </ol>
