@@ -24,7 +24,7 @@ button[disabled]{opacity:.6}.armadilha{position:absolute;left:-5000px}
 footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
 </style></head><body><main>
 <a href="index.html"><img src="logo.svg" alt="Não Quero Pensar" style="height:48px"></a>
-<h1>Entre na lista de espera</h1>
+<h1 id="titulo">Entre na lista de espera</h1>
 <p class="promo" id="promo"><b>Uma coisa a menos pra pensar.</b> Você entra na lista e o convite chega no seu WhatsApp.</p>
 <a class="zap" href="https://wa.me/5511992690310?text=Oi!%20Quero%20entrar%20na%20lista%20de%20espera%20do%20N%C3%A3o%20Quero%20Pensar." data-origem-zap>Entrar na lista pelo WhatsApp</a>
 <figure class="exemplo"><img src="midia/exemplo-jantar.webp" width="720" height="451" alt="Exemplo de conversa: a pessoa manda “hoje não quero pensar no jantar” e recebe uma escolha só, com um restaurante fictício."><figcaption>Exemplo. É assim.</figcaption></figure>
@@ -41,7 +41,7 @@ footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
   <button type="submit">Quero entrar na lista</button>
 </form>
 </details>
-<p class="lead" style="font-size:.95rem;margin-top:20px">Já estamos no ar, em fase beta, com convidados em São Paulo.</p>
+<p class="lead" id="no-ar" style="font-size:.95rem;margin-top:20px">Já estamos no ar, em fase beta, com convidados em São Paulo.</p>
 <ol class="passos">
   <li>1. Você entra na lista (pelo WhatsApp ou deixando seus dados aqui em cima).</li>
   <li>2. Você recebe o convite no WhatsApp para começar a usar.</li>
@@ -56,6 +56,16 @@ const origem = (new URLSearchParams(location.search).get("de") || "site").toLowe
 // Promoção da Black Friday vale até 27/11/2026 (23h59 de São Paulo); depois some sozinha e fica o texto sem data
 if (Date.now() < Date.parse("2026-11-28T00:00:00-03:00")) document.getElementById("promo").innerHTML = "<b>Black Friday sem pensar:</b> quem entrar na lista até sexta, 27 de novembro, começa a usar a partir de 1º de dezembro.";
 // Botão do WhatsApp: a mensagem pronta leva o canal (?de=) para o cadastro guardar a origem
+// Rio e BH (aprovado pelo Caio em 6/12/2026): versão por cidade, aberta pelo link do anúncio (?de=rio ou ?de=bh).
+// "20 vagas" só aqui: cada primeira leva fora de SP tem exatamente 20 (exceção aprovada em 4/12).
+const CIDADE = { rio: { nome: "Rio", no: "no Rio", ao: "ao Rio" }, bh: { nome: "BH", no: "em BH", ao: "a BH" } }[origem];
+if (CIDADE) {
+  const cap = (t) => t[0].toUpperCase() + t.slice(1);
+  document.getElementById("titulo").textContent = `O Não Quero Pensar chega ${CIDADE.ao}`;
+  document.getElementById("promo").textContent = `A primeira leva ${CIDADE.no} tem 20 vagas. Entre na lista e o convite chega no seu WhatsApp a partir de 14 de dezembro.`;
+  document.getElementById("no-ar").textContent = `Já estamos no ar em São Paulo. ${cap(CIDADE.no)}, a primeira leva começa em 14 de dezembro.`;
+  document.title = `Lista de espera ${CIDADE.nome} · Não Quero Pensar`;
+}
 const zapLink = document.querySelector("[data-origem-zap]");
 if (zapLink && /^[a-z0-9_]{1,20}$/.test(origem)) zapLink.href += encodeURIComponent(` (vim pelo ${origem})`);
 const erro = (c, t) => { const e = form.querySelector(`[data-erro="${c}"]`); if (e) e.textContent = t || ""; };
