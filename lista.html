@@ -33,7 +33,7 @@ footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
 <form id="form" novalidate>
   <label>Nome<input type="text" name="nome" autocomplete="given-name" maxlength="80" required><span class="erro" data-erro="nome"></span></label>
   <label>WhatsApp <span class="opc">com DDD</span><input type="tel" name="whatsapp" autocomplete="tel-national" inputmode="tel" placeholder="(11) 91234-5678" required><span class="erro" data-erro="whatsapp"></span></label>
-  <label>Bairro <span class="opc">(opcional)</span><input type="text" name="bairro" maxlength="80" placeholder="Ex.: Pinheiros"></label>
+  <label>CEP <span class="opc">de onde você mora</span><input type="text" name="cep" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" required><span class="erro" data-erro="cep"></span></label>
   <input class="armadilha" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="check"><input type="checkbox" name="consentimento"><span>Aceito receber no WhatsApp o convite para começar a usar. Veja a <a href="privacidade.html">política de privacidade</a>.</span></label>
   <span class="erro" data-erro="consentimento"></span>
@@ -75,12 +75,13 @@ form.addEventListener("submit", async (ev) => {
   if (!form.nome.value.trim()) { erro("nome", "Diz seu nome."); ok = false; }
   const zap = form.whatsapp.value.replace(/\D/g, "");
   if (zap.length < 10 || zap.length > 13) { erro("whatsapp", "WhatsApp inválido. Use DDD + número."); ok = false; }
+  if (form.cep.value.replace(/\D/g, "").length !== 8) { erro("cep", "CEP inválido. São 8 números."); ok = false; }
   if (!form.consentimento.checked) { erro("consentimento", "Precisamos da sua autorização pra avisar no WhatsApp."); ok = false; }
   if (!ok) return;
   const b = form.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
   try {
     const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-      nome: form.nome.value.trim(), whatsapp: form.whatsapp.value, bairro: form.bairro.value.trim(), origem, consentimento: true, site: form.site.value }) });
+      nome: form.nome.value.trim(), whatsapp: form.whatsapp.value, cep: form.cep.value, origem, consentimento: true, site: form.site.value }) });
     const d = await r.json().catch(() => ({}));
     if (r.ok) { form.hidden = true; document.getElementById("pronto").hidden = false; return; }
     const es = d.erros || { geral: "Deu um problema aqui. Tenta de novo em instantes?" };
