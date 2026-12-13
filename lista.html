@@ -22,7 +22,8 @@ button[disabled]{opacity:.6}.armadilha{position:absolute;left:-5000px}
 .dados{margin:0 0 8px}.dados>summary{cursor:pointer;text-align:center;color:var(--tomate);font-weight:600;padding:8px 0;list-style:none}.dados>summary::-webkit-details-marker{display:none}.dados[open]>summary{margin-bottom:10px}
 .exemplo{margin:0 0 20px}.exemplo img{width:100%;height:auto;display:block;border-radius:16px}.exemplo figcaption{text-align:center;color:var(--suave);font-size:.85rem;margin-top:6px}
 footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
-</style></head><body><main>
+</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
+</head><body><main>
 <a href="index.html"><img src="logo.svg" alt="Não Quero Pensar" style="height:48px"></a>
 <h1 id="titulo">Entre na lista de espera</h1>
 <p class="promo" id="promo"><b>Uma coisa a menos pra pensar.</b> Você entra na lista e o convite chega no seu WhatsApp.</p>
@@ -37,6 +38,7 @@ footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
   <input class="armadilha" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
   <label class="check"><input type="checkbox" name="consentimento"><span>Aceito receber no WhatsApp o convite para começar a usar. Veja a <a href="privacidade.html">política de privacidade</a>.</span></label>
   <span class="erro" data-erro="consentimento"></span>
+  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGsyGwzn7cyEAQvF" data-language="pt-BR" data-theme="light" style="margin:12px 0"></div>
   <span class="erro" data-erro="geral"></span>
   <button type="submit">Quero entrar na lista</button>
 </form>
@@ -81,12 +83,13 @@ form.addEventListener("submit", async (ev) => {
   const b = form.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
   try {
     const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-      nome: form.nome.value.trim(), whatsapp: form.whatsapp.value, cep: form.cep.value, origem, consentimento: true, site: form.site.value }) });
+      nome: form.nome.value.trim(), whatsapp: form.whatsapp.value, cep: form.cep.value, origem, consentimento: true, site: form.site.value, captcha: form.querySelector('[name="cf-turnstile-response"]')?.value || "" }) });
     const d = await r.json().catch(() => ({}));
     if (r.ok) { form.hidden = true; document.getElementById("pronto").hidden = false; return; }
     const es = d.erros || { geral: "Deu um problema aqui. Tenta de novo em instantes?" };
     Object.entries(es).forEach(([c, t]) => erro(c, t));
   } catch { erro("geral", "Sem conexão. Tenta de novo em instantes?"); }
+  try { window.turnstile?.reset(); } catch {}
   b.disabled = false; b.textContent = "Quero entrar na lista";
 });
 </script></body></html>

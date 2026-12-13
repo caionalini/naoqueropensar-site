@@ -122,6 +122,7 @@
   @media (max-width: 380px) { h1 { font-size: 34px; } .temas li { padding: 12px; } }
 </style>
 <style>.armadilha{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}button[disabled]{opacity:.6}</style>
+<script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
 </head>
 <body>
 <main>
@@ -239,6 +240,7 @@
         </fieldset>
       </div>
 
+      <div class="cf-turnstile" data-sitekey="0x4AAAAAAGsyGwzn7cyEAQvF" data-language="pt-BR" data-theme="light" style="margin:12px 0"></div>
       <span class="erro" data-erro="geral" role="alert"></span>
       <button type="submit">Começar</button>
     </form>
@@ -329,6 +331,7 @@
       generos_filmes: marcados("filmes"), generos_series: marcados("series"),
       comidas_gosta: marcados("comidas"), comidas_evita: [...marcados("evita"), ...outros],
       consentimento: form.consentimento.checked, termos: form.termos.checked,
+      captcha: form.querySelector('[name="cf-turnstile-response"]')?.value || "",
     };
     const botao = form.querySelector('button[type="submit"]');
     botao.disabled = true; botao.textContent = "Enviando…";
@@ -336,6 +339,7 @@
       const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify(dados) });
       const resp = await r.json().catch(() => ({}));
       if (!r.ok) {
+        try { window.turnstile?.reset(); } catch {}
         const erros = resp.erros ?? { geral: "Não deu pra concluir agora. Tenta de novo?" };
         for (const [campo, msg] of Object.entries(erros)) erro(document.querySelector(`[data-erro="${campo}"]`) ? campo : "geral", msg);
         document.querySelector(".erro:not(:empty)")?.scrollIntoView({ behavior: "smooth", block: "center" });
