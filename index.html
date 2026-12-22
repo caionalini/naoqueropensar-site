@@ -327,6 +327,7 @@
     const dados = {
       nome: form.nome.value.trim(), email: form.email.value.trim(), whatsapp: so(form.whatsapp.value), cep: so(form.cep.value),
       convite: form.convite.value.trim(), site: form.site.value,
+      origem: (new URLSearchParams(location.search).get("de") || "").toLowerCase().slice(0, 30),   // de onde a pessoa veio (?de=instagram, ?de=tiktok...)
       streamings: [...form.querySelectorAll('[name="streamings"]:checked')].map(i => i.value),
       generos_filmes: marcados("filmes"), generos_series: marcados("series"),
       comidas_gosta: marcados("comidas"), comidas_evita: [...marcados("evita"), ...outros],
