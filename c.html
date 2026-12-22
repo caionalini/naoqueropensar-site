@@ -7,7 +7,7 @@
 // Link do botão "Convidar alguém" do WhatsApp: c.html?c=CODIGO abre o WhatsApp com o convite pronto
 const c = (new URLSearchParams(location.search).get("c") || "").replace(/[^A-Za-z0-9]/g, "").toUpperCase().slice(0, 12);
 const msg = c
-  ? `Tô usando o Não Quero Pensar: você diz no WhatsApp no que não quer pensar e recebe a escolha pronta. Com o meu convite você entra sem passar pela lista de espera: https://naoqueropensar.com.br/?convite=${c}`
+  ? `Tô usando o Não Quero Pensar: você diz no WhatsApp no que não quer pensar e recebe a escolha pronta. Os primeiros 30 dias são grátis: https://naoqueropensar.com.br/?convite=${c}`
   : "Conhece o Não Quero Pensar? Você diz no WhatsApp no que não quer pensar e recebe a escolha pronta: https://naoqueropensar.com.br/";
 const url = "https://wa.me/?text=" + encodeURIComponent(msg);
 document.getElementById("ir").href = url;

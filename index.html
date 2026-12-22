@@ -129,7 +129,7 @@
   <div class="marca"><img src="logo.svg" alt="Não Quero Pensar"></div>
 
   <div id="formulario">
-    <p class="selo">Beta só por convite · 30 dias grátis</p>
+    <p class="selo">30 dias grátis · sem lista de espera</p>
     <h1>Uma coisa a menos pra <span class="riscado">pensar</span>.</h1>
     <p class="lead">Você diz no que não quer pensar. A gente escolhe por você, no WhatsApp.</p>
 
@@ -180,9 +180,9 @@
             <span class="erro" data-erro="cep"></span>
           </label>
           <label class="armadilha" aria-hidden="true">Site<input type="text" name="site" tabindex="-1" autocomplete="off"></label>
-          <label class="campo">Código de convite
-            <span class="dica">O beta é só por convite e gratuito por 30 dias. Não tem convite? <a href="lista.html">Entre na lista de espera</a>.</span>
-            <input type="text" name="convite" autocomplete="off" required>
+          <label class="campo">Código de convite <span class="opcional">(se você tiver)</span>
+            <span class="dica">Não precisa de convite pra entrar. Se alguém te indicou, coloque o código aqui.</span>
+            <input type="text" name="convite" autocomplete="off">
             <span class="erro" data-erro="convite"></span>
           </label>
         </fieldset>
@@ -319,7 +319,6 @@
     if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(form.email.value.trim())) { erro("email", "Confira o e-mail."); ok = false; }
     if (so(form.whatsapp.value).length !== 11) { erro("whatsapp", "Use DDD + número de celular, 11 dígitos."); ok = false; }
     if (so(form.cep.value).length !== 8) { erro("cep", "O CEP tem 8 dígitos."); ok = false; }
-    if (!form.convite.value.trim()) { erro("convite", "Você precisa de um convite pra entrar no beta."); ok = false; }
     if (!form.querySelectorAll('[name="streamings"]:checked').length) { erro("streamings", "Marque pelo menos um, pra gente indicar o que você consegue assistir."); ok = false; }
     if (!form.consentimento.checked || !form.termos.checked) { erro("aceites", "Pra começar, marque as duas opções."); ok = false; }
     if (!ok) { document.querySelector(".erro:not(:empty)")?.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
@@ -349,7 +348,7 @@
       document.getElementById("pronto-nome").textContent = dados.nome.split(" ")[0];
       if (resp.codigo_convite) {
         document.getElementById("codigo").textContent = resp.codigo_convite;
-        const msg = `Entrei no beta do Não Quero Pensar: você diz no que não quer pensar e ele escolhe por você no WhatsApp. Meu convite: https://naoqueropensar.com.br/?convite=${encodeURIComponent(resp.codigo_convite)}`;
+        const msg = `Entrei no Não Quero Pensar: você diz no que não quer pensar e ele escolhe por você no WhatsApp. Meu convite: https://naoqueropensar.com.br/?convite=${encodeURIComponent(resp.codigo_convite)}`;
         document.getElementById("compartilhar").href = "https://wa.me/?text=" + encodeURIComponent(msg);
         document.getElementById("pronto-convite").hidden = false;
       }

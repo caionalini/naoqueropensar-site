@@ -1,95 +1,22 @@
-<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="icon" href="favicon-32.png" sizes="32x32"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Lista de espera · Não Quero Pensar</title>
-<meta name="description" content="Entre na lista de espera do Beta do Não Quero Pensar: a gente escolhe o jantar, o filme e outras decisões pequenas do dia por você, no WhatsApp.">
-<meta property="og:title" content="Lista de espera · Não Quero Pensar"><meta property="og:description" content="Uma coisa a menos pra pensar. Entre na lista de espera.">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Rubik:wght@800&family=Inter:wght@400;600&display=swap" rel="stylesheet"><style>
-:root{--creme:#F7F1E8;--pessego:#F1E2D0;--tinta:#3A2E28;--laranja:#D2603A;--tomate:#A8472A;--suave:#665850}
-*{box-sizing:border-box}body{margin:0;background:var(--creme);color:var(--tinta);font:16px/1.6 Inter,system-ui,sans-serif}
-main{max-width:560px;margin:0 auto;padding:32px 20px 64px}a{color:var(--tomate)}
-h1{font-family:Rubik,Inter,sans-serif;font-weight:800;font-size:2.2rem;line-height:1.1;letter-spacing:-.02em;margin:.5em 0 .3em}
-.lead{font-size:1.1rem;color:var(--suave);margin:0 0 1.2em}
-.passos{padding:0;margin:0 0 24px;list-style:none;display:grid;gap:8px}.passos li{background:#fff;border-radius:12px;padding:10px 14px}
-form{background:#fff;border-radius:18px;padding:20px;display:grid;gap:14px}
-label{display:grid;gap:4px;font-weight:600}.opc{font-weight:400;color:var(--suave);font-size:.9rem}
-input[type=text],input[type=tel]{font:inherit;padding:12px 14px;border:1.5px solid #E2D6C6;border-radius:12px;background:#FFFCF8}
-input:focus{outline:2px solid var(--laranja);border-color:transparent}
-.check{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:.95rem}.check input{margin-top:5px;width:18px;height:18px}
-.erro{color:#B3261E;font-size:.85rem;font-weight:400}.erro:empty{display:none}
-button{font:600 1rem Inter,sans-serif;background:var(--tomate);color:#fff;border:0;border-radius:999px;padding:14px 22px;cursor:pointer}
-button[disabled]{opacity:.6}.armadilha{position:absolute;left:-5000px}
-.pronto{background:#fff;border-radius:18px;padding:24px;text-align:center}.pronto h2{font-family:Rubik,sans-serif;margin:0 0 8px}
-.promo{background:var(--pessego);border-left:4px solid var(--laranja);border-radius:12px;padding:12px 14px;margin:0 0 20px;font-size:1rem}.promo b{color:var(--tomate)}
-.zap{display:block;text-align:center;font-weight:600;font-size:1.05rem;border:0;color:#fff;border-radius:999px;padding:15px 22px;text-decoration:none;background:var(--tomate);margin:0 0 20px}.zap:hover{background:var(--laranja)}
-.dados{margin:0 0 8px}.dados>summary{cursor:pointer;text-align:center;color:var(--tomate);font-weight:600;padding:8px 0;list-style:none}.dados>summary::-webkit-details-marker{display:none}.dados[open]>summary{margin-bottom:10px}
-.exemplo{margin:0 0 20px}.exemplo img{width:100%;height:auto;display:block;border-radius:16px}.exemplo figcaption{text-align:center;color:var(--suave);font-size:.85rem;margin-top:6px}
-footer{margin-top:40px;font-size:.85rem;color:var(--suave)}
-</style><script src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>
-</head><body><main>
-<a href="index.html"><img src="logo.svg" alt="Não Quero Pensar" style="height:48px"></a>
-<h1 id="titulo">Entre na lista de espera</h1>
-<p class="promo" id="promo"><b>Uma coisa a menos pra pensar.</b> Você entra na lista e o convite chega no seu WhatsApp.</p>
-<a class="zap" href="https://wa.me/5511992690310?text=Oi!%20Quero%20entrar%20na%20lista%20de%20espera%20do%20N%C3%A3o%20Quero%20Pensar." data-origem-zap>Entrar na lista pelo WhatsApp</a>
-<figure class="exemplo"><img src="midia/exemplo-jantar.webp" width="720" height="451" alt="Exemplo de conversa: a pessoa manda “hoje não quero pensar no jantar” e recebe uma escolha só, com um restaurante fictício."><figcaption>Exemplo. É assim.</figcaption></figure>
-<p class="lead">Funciona assim: você manda no WhatsApp “hoje não quero pensar no jantar” e recebe uma sugestão pronta, do seu jeito. Vale também pro filme, a série e outras decisões pequenas do dia. Primeiro mês grátis, sem fidelidade.</p>
-<details class="dados"><summary>Prefiro deixar meus dados aqui</summary>
-<form id="form" novalidate>
-  <label>Nome<input type="text" name="nome" autocomplete="given-name" maxlength="80" required><span class="erro" data-erro="nome"></span></label>
-  <label>WhatsApp <span class="opc">com DDD</span><input type="tel" name="whatsapp" autocomplete="tel-national" inputmode="tel" placeholder="(11) 91234-5678" required><span class="erro" data-erro="whatsapp"></span></label>
-  <label>CEP <span class="opc">de onde você mora</span><input type="text" name="cep" autocomplete="postal-code" inputmode="numeric" maxlength="9" placeholder="00000-000" required><span class="erro" data-erro="cep"></span></label>
-  <input class="armadilha" type="text" name="site" tabindex="-1" autocomplete="off" aria-hidden="true">
-  <label class="check"><input type="checkbox" name="consentimento"><span>Aceito receber no WhatsApp o convite para começar a usar. Veja a <a href="privacidade.html">política de privacidade</a>.</span></label>
-  <span class="erro" data-erro="consentimento"></span>
-  <div class="cf-turnstile" data-sitekey="0x4AAAAAAGsyGwzn7cyEAQvF" data-language="pt-BR" data-theme="light" style="margin:12px 0"></div>
-  <span class="erro" data-erro="geral"></span>
-  <button type="submit">Quero entrar na lista</button>
-</form>
-</details>
-<p class="lead" id="no-ar" style="font-size:.95rem;margin-top:20px">Já estamos no ar, em fase beta, com convidados em São Paulo.</p>
-<ol class="passos">
-  <li>1. Você entra na lista (pelo WhatsApp ou deixando seus dados aqui em cima).</li>
-  <li>2. Você recebe o convite no WhatsApp para começar a usar.</li>
-  <li>3. Quem segue <a href="https://www.instagram.com/usenaoqueropensar/">@usenaoqueropensar</a> fica sabendo primeiro.</li>
-</ol>
-<div class="pronto" id="pronto" hidden><h2>Você está na lista!</h2><p>Seu convite chega no WhatsApp para você começar. Enquanto isso, segue a gente no <a href="https://www.instagram.com/usenaoqueropensar/">Instagram</a>.</p></div>
-<footer>Não Quero Pensar · C SOUSA NALINI PORTAIS DE CONTEUDO NA INTERNET LTDA · CNPJ 70.205.179/0001-07 · <a href="privacidade.html">Privacidade</a> · <a href="termos.html">Termos</a> · Fale com a gente: <a href="mailto:contato@naoqueropensar.com.br">contato@naoqueropensar.com.br</a></footer>
-</main><script>
-const API = "https://xvkxxdaqvkbctfznatoo.supabase.co/functions/v1/lista-espera";
-const form = document.getElementById("form");
-const origem = (new URLSearchParams(location.search).get("de") || "site").toLowerCase();
-// Promoção da Black Friday vale até 27/11/2026 (23h59 de São Paulo); depois some sozinha e fica o texto sem data
-if (Date.now() < Date.parse("2026-11-28T00:00:00-03:00")) document.getElementById("promo").innerHTML = "<b>Black Friday sem pensar:</b> quem entrar na lista até sexta, 27 de novembro, começa a usar a partir de 1º de dezembro.";
-// Botão do WhatsApp: a mensagem pronta leva o canal (?de=) para o cadastro guardar a origem
-// Rio e BH (aprovado pelo Caio em 6/12/2026): versão por cidade, aberta pelo link do anúncio (?de=rio ou ?de=bh).
-// "20 vagas" só aqui: cada primeira leva fora de SP tem exatamente 20 (exceção aprovada em 4/12).
-const CIDADE = { rio: { nome: "Rio", no: "no Rio", ao: "ao Rio" }, bh: { nome: "BH", no: "em BH", ao: "a BH" } }[origem];
-if (CIDADE) {
-  const cap = (t) => t[0].toUpperCase() + t.slice(1);
-  document.getElementById("titulo").textContent = `O Não Quero Pensar chega ${CIDADE.ao}`;
-  document.getElementById("promo").textContent = `A primeira leva ${CIDADE.no} tem 20 vagas. Entre na lista e o convite chega no seu WhatsApp a partir de 14 de dezembro.`;
-  document.getElementById("no-ar").textContent = `Já estamos no ar em São Paulo. ${cap(CIDADE.no)}, a primeira leva começa em 14 de dezembro.`;
-  document.title = `Lista de espera ${CIDADE.nome} · Não Quero Pensar`;
-}
-const zapLink = document.querySelector("[data-origem-zap]");
-if (zapLink && /^[a-z0-9_]{1,20}$/.test(origem)) zapLink.href += encodeURIComponent(` (vim pelo ${origem})`);
-const erro = (c, t) => { const e = form.querySelector(`[data-erro="${c}"]`); if (e) e.textContent = t || ""; };
-form.addEventListener("submit", async (ev) => {
-  ev.preventDefault(); form.querySelectorAll(".erro").forEach((e) => e.textContent = "");
-  let ok = true;
-  if (!form.nome.value.trim()) { erro("nome", "Diz seu nome."); ok = false; }
-  const zap = form.whatsapp.value.replace(/\D/g, "");
-  if (zap.length < 10 || zap.length > 13) { erro("whatsapp", "WhatsApp inválido. Use DDD + número."); ok = false; }
-  if (form.cep.value.replace(/\D/g, "").length !== 8) { erro("cep", "CEP inválido. São 8 números."); ok = false; }
-  if (!form.consentimento.checked) { erro("consentimento", "Precisamos da sua autorização pra avisar no WhatsApp."); ok = false; }
-  if (!ok) return;
-  const b = form.querySelector("button"); b.disabled = true; b.textContent = "Enviando…";
-  try {
-    const r = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({
-      nome: form.nome.value.trim(), whatsapp: form.whatsapp.value, cep: form.cep.value, origem, consentimento: true, site: form.site.value, captcha: form.querySelector('[name="cf-turnstile-response"]')?.value || "" }) });
-    const d = await r.json().catch(() => ({}));
-    if (r.ok) { form.hidden = true; document.getElementById("pronto").hidden = false; return; }
-    const es = d.erros || { geral: "Deu um problema aqui. Tenta de novo em instantes?" };
-    Object.entries(es).forEach(([c, t]) => erro(c, t));
-  } catch { erro("geral", "Sem conexão. Tenta de novo em instantes?"); }
-  try { window.turnstile?.reset(); } catch {}
-  b.disabled = false; b.textContent = "Quero entrar na lista";
-});
-</script></body></html>
+<!DOCTYPE html><html lang="pt-BR"><head><meta charset="utf-8"><link rel="icon" href="favicon-32.png" sizes="32x32"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Não Quero Pensar · 30 dias grátis</title>
+<meta name="description" content="Não tem mais lista de espera: cadastre-se e comece agora os 30 dias grátis do Não Quero Pensar.">
+<meta property="og:title" content="Não Quero Pensar · 30 dias grátis"><meta property="og:description" content="Uma coisa a menos pra pensar. Sem lista de espera: é só entrar.">
+<meta name="robots" content="noindex">
+<style>
+body{margin:0;background:#F7F1E8;color:#3A2E28;font:16px/1.6 Inter,system-ui,sans-serif;display:grid;place-items:center;min-height:100vh}
+main{max-width:420px;padding:24px;text-align:center}h1{font-size:1.6rem;line-height:1.2;margin:0 0 .4em}
+a.b{display:inline-block;margin-top:16px;font-weight:600;background:#A8472A;color:#fff;border-radius:999px;padding:14px 22px;text-decoration:none}
+p{color:#665850}
+</style></head><body><main>
+<h1>Não tem mais lista de espera.</h1>
+<p>Agora é só entrar: o cadastro leva 2 minutos e os primeiros 30 dias são grátis.</p>
+<a class="b" id="ir" href="./">Começar agora</a>
+</main>
+<script>
+// Desde o fim da lista de espera (decisão de 22/12/2026), esta página só leva ao cadastro. O ?de= segue junto.
+const de = (new URLSearchParams(location.search).get("de") || "").toLowerCase();
+const destino = "./" + (/^[a-z0-9_]{1,20}$/.test(de) ? `?de=${de}` : "");
+document.getElementById("ir").href = destino;
+location.replace(destino);
+</script>
+</body></html>
