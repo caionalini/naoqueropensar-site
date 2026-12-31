@@ -1,0 +1,11 @@
+<!doctype html><meta charset="utf-8"><meta name="robots" content="noindex"><title>enviar</title>
+<script>
+// Ferramenta interna: entrega uma imagem desta pasta para a janela que abriu esta página (só para business.facebook.com).
+(async () => {
+  const nome = new URLSearchParams(location.search).get("img") || "teaser-01.png";
+  const b = await (await fetch(nome + "?v=" + Date.now())).blob();
+  const alvo = window.opener || (window.parent !== window ? window.parent : null);
+  if (alvo) alvo.postMessage({ tipo: "nqp_imagem", nome, blob: b }, "https://business.facebook.com");
+  document.body.textContent = alvo ? "enviado " + b.size : "sem opener";
+})();
+</script>
